@@ -1,0 +1,15 @@
+<section class="mx-auto max-w-6xl border-t border-white/10 px-4 py-16">
+  <h2 class="text-3xl font-bold">Tech Stack</h2>
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    @for (group of groups; track group.name) {
+      <div class="rounded-xl border border-white/10 bg-card p-6">
+        <h3 class="font-semibold">{{ group.name }}</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          @for (item of group.items; track item) {
+            <span class="rounded-md border border-white/10 px-3 py-1 font-mono text-xs">{{ item }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
