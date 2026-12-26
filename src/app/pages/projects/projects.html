@@ -1,6 +1,19 @@
 <section class="mx-auto max-w-6xl px-4 py-16">
-  <h1 class="text-3xl font-bold">Projects</h1>
+  <h1 class="text-4xl font-bold">Projects</h1>
+  <p class="mt-3 max-w-xl text-white/60">Backend APIs, microservices and AI tooling built with Java and Spring Boot.</p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-2 border-b border-white/10 pb-6">
+    @for (f of filters; track f) {
+      <button type="button" (click)="selected.set(f)" [attr.aria-pressed]="selected() === f"
+              class="cursor-pointer rounded-lg border border-white/10 px-4 py-2 font-mono text-xs"
+              [class.bg-accent]="selected() === f" [class.text-bg]="selected() === f">
+        {{ f }}
+      </button>
+    }
+    <span class="ml-auto font-mono text-xs text-white/50">Showing {{ filtered().length }} projects</span>
+  </div>
+
   <div class="mt-8 grid gap-6 md:grid-cols-2">
-    @for (p of projects; track p.slug) { <app-project-card [project]="p" /> }
+    @for (p of filtered(); track p.slug) { <app-project-card [project]="p" /> }
   </div>
 </section>
