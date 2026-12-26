@@ -1,0 +1,7 @@
+<section class="mx-auto max-w-6xl border-t border-white/10 px-4 py-16">
+  <h2 class="text-3xl font-bold">Latest Blogs</h2>
+  <p class="mt-2 text-white/60">Notes on Java internals, Spring Boot security and Docker.</p>
+  <div class="mt-8 grid gap-6 md:grid-cols-3">
+    @for (b of blogs; track b.slug) { <app-blog-card [blog]="b" /> }
+  </div>
+</section>

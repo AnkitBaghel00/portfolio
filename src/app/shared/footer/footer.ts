@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SITE } from '../../data/site';
 
 @Component({
   imports: [],
@@ -8,4 +9,5 @@ import { Component } from '@angular/core';
 })
 export class Footer {
   year = new Date().getFullYear();
+  site = SITE;
 }
