@@ -1,64 +1,174 @@
-<section class="mx-auto max-w-6xl px-4 py-12">
-  <a routerLink="/projects" class="text-white/60 hover:text-accent">← Back to Projects</a>
+<section class="mx-auto max-w-6xl min-w-0 px-4 py-12">
+  <a
+    routerLink="/projects"
+    class="inline-flex items-center gap-1.5 text-sm text-white/60 transition-colors hover:text-accent"
+  >
+    <span aria-hidden="true">←</span>
+    <span>Back to Projects</span>
+  </a>
 
   @if (project(); as p) {
-    <p class="mt-6 font-mono text-xs text-accent">{{ p.status }} · {{ p.category }}</p>
-    <h1 class="mt-3 text-4xl font-bold md:text-5xl">{{ p.title }}</h1>
-    <p class="mt-4 max-w-2xl text-lg text-white/70">{{ p.summary }}</p>
-    <a [href]="p.github" target="_blank" rel="noopener"
-       class="mt-6 inline-block rounded-lg bg-accent px-5 py-3 font-medium text-bg">View on GitHub</a>
+    <!-- Hero Header -->
+    <header class="mt-6 border-b border-white/10 pb-10">
+      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium"
+          [class]="p.status === 'Completed'
+            ? 'border-accent/35 bg-accent/10 text-accent'
+            : 'border-white/15 bg-white/5 text-white/70'"
+        >
+          <span
+            class="h-1.5 w-1.5 rounded-full"
+            [class]="p.status === 'Completed' ? 'bg-accent' : 'bg-white/50'"
+          ></span>
+          {{ p.status }}
+        </span>
+        <span class="text-white/50">{{ p.category }}</span>
+      </div>
 
-    <h2 class="mt-12 text-3xl font-bold">Tech Stack</h2>
-    <div class="mt-4 flex flex-wrap gap-2">
-      @for (t of p.tags; track t) {
-        <span class="rounded-md border border-white/10 px-3 py-1 font-mono text-xs">{{ t }}</span>
-      }
-    </div>
+      <div class="mt-4 flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <div class="min-w-0 max-w-3xl">
+          <h1 class="text-4xl font-bold tracking-tight text-white md:text-5xl">
+            {{ p.title }}
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-white/65 md:text-lg">
+            {{ p.summary }}
+          </p>
+        </div>
+
+        <a
+          [href]="p.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 md:w-auto"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+            />
+          </svg>
+          <span>View on GitHub</span>
+        </a>
+      </div>
+    </header>
 
     @if (detail(); as d) {
-      <h2 class="mt-12 text-3xl font-bold">Key Features</h2>
-      <div class="mt-6 grid gap-6 md:grid-cols-2">
-        @for (f of d.features; track f.title) {
-          <div class="rounded-xl border border-white/10 bg-card p-6">
-            <h3 class="font-semibold">{{ f.title }}</h3>
-            <p class="mt-2 text-white/70">{{ f.text }}</p>
-          </div>
-        }
-      </div>
-
-      <h2 class="mt-12 text-3xl font-bold">Architecture</h2>
-      <div class="mt-6 flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-card p-6 md:flex-row md:justify-between">
-        @for (step of d.architecture; track step; let last = $last) {
-          <span class="rounded-lg border border-white/10 px-4 py-3 font-mono text-sm">{{ step }}</span>
-          @if (!last) { <span class="rotate-90 text-accent md:rotate-0">→</span> }
-        }
-      </div>
-
-      @if (d.endpoints.length) {
-        <h2 class="mt-12 text-3xl font-bold">API Endpoints</h2>
-        <div class="mt-6 divide-y divide-white/10 rounded-xl border border-white/10 bg-card">
-          @for (e of d.endpoints; track e.method + e.path) {
-            <div class="grid gap-2 p-4 md:grid-cols-[5rem_1fr_10rem_2fr]">
-              <span class="font-mono text-xs text-accent">{{ e.method }}</span>
-              <span class="break-all font-mono text-sm">{{ e.path }}</span>
-              <span class="font-mono text-xs text-white/50">{{ e.access }}</span>
-              <span class="text-white/70">{{ e.text }}</span>
-            </div>
+      <!-- Key Features -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">Key Features</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          @for (f of d.features; track f.title) {
+            <article class="rounded-xl border border-white/10 bg-card p-6">
+              <h3 class="text-base font-semibold text-white">{{ f.title }}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/65">{{ f.text }}</p>
+            </article>
           }
         </div>
-      }
+      </section>
 
-      <h2 class="mt-12 text-3xl font-bold">Challenges &amp; Learnings</h2>
-      <div class="mt-6 grid gap-6 md:grid-cols-2">
-        @for (c of d.challenges; track c.title) {
-          <div class="rounded-xl border border-white/10 bg-card p-6">
-            <h3 class="font-semibold">{{ c.title }}</h3>
-            <p class="mt-2 text-white/70">{{ c.text }}</p>
+      <!-- Architecture -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">Architecture</h2>
+        <div class="mt-6 rounded-xl border border-white/10 bg-card p-5 md:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-white/50">
+            <span>Architecture Diagram Placeholder</span>
+            <span class="text-white/40">Client · Security · Service · MySQL</span>
           </div>
+
+          <div class="rounded-lg border border-dashed border-white/15 bg-bg/60 p-4 md:p-6">
+            <div class="flex flex-col items-center gap-3 md:flex-row md:items-stretch md:justify-between md:gap-2">
+              @for (step of d.architecture; track step; let last = $last; let i = $index) {
+                <div
+                  class="flex w-full items-center justify-center rounded-lg border px-4 py-3 text-center font-mono text-xs md:w-auto md:flex-1 md:text-sm"
+                  [class]="i === 1
+                    ? 'border-accent/50 bg-accent/10 text-accent'
+                    : 'border-white/10 bg-card text-white/85'"
+                >
+                  {{ step }}
+                </div>
+
+                @if (!last) {
+                  <span
+                    class="select-none font-mono text-sm text-accent md:flex md:items-center"
+                    aria-hidden="true"
+                  >
+                    <span class="md:hidden">↓</span>
+                    <span class="hidden md:inline">→</span>
+                  </span>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Tech Stack -->
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">Tech Stack</h2>
+      <div class="mt-5 flex flex-wrap gap-2">
+        @for (t of p.tags; track t) {
+          <span class="rounded-md border border-white/10 bg-card px-3 py-1.5 font-mono text-xs text-white/80">
+            {{ t }}
+          </span>
         }
       </div>
+    </section>
+
+    @if (detail(); as d) {
+      <!-- API Endpoints -->
+      @if (d.endpoints.length) {
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">API Endpoints</h2>
+          <div class="mt-6 overflow-hidden rounded-xl border border-white/10 bg-card">
+            <div class="hidden border-b border-white/10 bg-white/[0.02] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-white/45 md:grid md:grid-cols-[6rem_1.2fr_10rem_1.6fr] md:gap-4">
+              <span>Method</span>
+              <span>Endpoint</span>
+              <span>Access</span>
+              <span>Description</span>
+            </div>
+
+            <div class="divide-y divide-white/10">
+              @for (e of d.endpoints; track e.method + e.path) {
+                <div class="flex flex-col gap-2 p-4 md:grid md:grid-cols-[6rem_1.2fr_10rem_1.6fr] md:items-center md:gap-4 md:px-5">
+                  <div class="flex items-center justify-between md:block">
+                    <span class="inline-flex w-fit rounded border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-xs font-semibold text-accent">
+                      {{ e.method }}
+                    </span>
+                    <span class="font-mono text-xs text-white/50 md:hidden">{{ e.access }}</span>
+                  </div>
+
+                  <code class="break-all font-mono text-xs text-white/90 md:text-sm">{{ e.path }}</code>
+                  <span class="hidden font-mono text-xs text-white/55 md:block">{{ e.access }}</span>
+                  <p class="text-sm text-white/65">{{ e.text }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
+
+      <!-- Challenges & Learnings -->
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold tracking-tight text-white md:text-3xl">Challenges &amp; Learnings</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          @for (c of d.challenges; track c.title) {
+            <article class="rounded-xl border border-white/10 bg-card p-6">
+              <h3 class="text-base font-semibold text-white">{{ c.title }}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/65">{{ c.text }}</p>
+            </article>
+          }
+        </div>
+      </section>
     }
   } @else {
-    <h1 class="mt-6 text-3xl font-bold">Project not found</h1>
+    <div class="mt-8 rounded-xl border border-white/10 bg-card p-8">
+      <h1 class="text-3xl font-bold text-white">Project not found</h1>
+      <p class="mt-2 text-sm text-white/65">
+        That project slug doesn't exist yet. Head back to the projects list to browse all case studies.
+      </p>
+    </div>
   }
 </section>

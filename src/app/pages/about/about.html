@@ -1,1 +1,49 @@
-<p>about works!</p>
+<section class="mx-auto max-w-6xl px-4 py-16">
+  <h1 class="text-4xl font-bold">About Me</h1>
+  <p class="mt-4 max-w-2xl text-lg text-white/70">
+    I'm Ankit, a Java backend developer based in Pune, focused on REST APIs with Spring Boot and MySQL.
+  </p>
+
+  <div class="mt-12 grid gap-10 border-t border-white/10 pt-12 md:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-bold">Experience</h2>
+      <ol class="mt-6 space-y-8 border-l border-white/10 pl-6">
+        @for (e of experience; track e.period) {
+          <li>
+            <p class="font-mono text-xs text-accent">{{ e.period }}</p>
+            <h3 class="mt-1 text-lg font-semibold">{{ e.role }}</h3>
+            <p class="text-white/50">{{ e.company }}</p>
+            <p class="mt-2 text-white/70">{{ e.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+    <div>
+      <h2 class="text-3xl font-bold">Education</h2>
+      <h3 class="mt-6 text-lg font-semibold">MCA (pursuing)</h3>
+      <p class="text-white/50">JSPM University, Pune</p>
+
+      <h2 class="mt-10 text-3xl font-bold">Currently Learning</h2>
+      <ul class="mt-4 list-disc pl-5 text-white/70">
+        @for (item of learning; track item) { <li>{{ item }}</li> }
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-12 rounded-xl border border-white/10 bg-card p-8">
+    <h2 class="text-3xl font-bold">Get in Touch</h2>
+    <form action="https://formspree.io/f/xljnzdej" method="POST" class="mt-6 grid gap-4 md:grid-cols-2">
+      <label>Name
+        <input name="name" required class="mt-1 w-full rounded-lg border border-white/10 bg-bg px-4 py-3" />
+      </label>
+      <label>Email
+        <input name="email" type="email" required class="mt-1 w-full rounded-lg border border-white/10 bg-bg px-4 py-3" />
+      </label>
+      <label class="md:col-span-2">Message
+        <textarea name="message" rows="5" required class="mt-1 w-full rounded-lg border border-white/10 bg-bg px-4 py-3"></textarea>
+      </label>
+      <button type="submit" class="cursor-pointer justify-self-start rounded-lg bg-accent px-6 py-3 font-medium text-bg">Send Message</button>
+    </form>
+    <p class="mt-4 text-white/50">Or email me at {{ site.email }}</p>
+  </div>
+</section>

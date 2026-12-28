@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { MarkdownComponent } from 'ngx-markdown';
+
 
 @Component({
-  imports: [],
+  imports: [RouterLink, MarkdownComponent],
   selector: 'app-blog-post',
   styleUrl: './blog-post.css',
   templateUrl: './blog-post.html',
 })
-export class BlogPost {}
+export class BlogPost {
+    slug = input.required<string>();
+
+}

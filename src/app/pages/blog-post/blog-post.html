@@ -1,1 +1,6 @@
-<p>blog-post works!</p>
+<article class="mx-auto max-w-3xl px-4 py-12">
+  <a routerLink="/blog" class="text-white/60 hover:text-accent">← Back to Blog</a>
+  <div class="prose prose-invert mt-8 max-w-none">
+    <markdown [src]="'blogs/' + slug() + '.md'" />
+  </div>
+</article>
