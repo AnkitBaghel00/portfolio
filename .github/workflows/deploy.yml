@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx ng build --output-mode static
+      - run: npx ng build --output-mode static --base-href /portfolio/
       # lets refreshing a blog post work
       - run: cp dist/portfolio/browser/index.csr.html dist/portfolio/browser/404.html
       - uses: actions/upload-pages-artifact@v3
